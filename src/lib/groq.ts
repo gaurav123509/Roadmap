@@ -258,8 +258,11 @@ function createMachineLearningDummyRoadmap(userInput: UserInput): Roadmap {
 }
 
 export async function generateRoadmap(userInput: UserInput): Promise<Roadmap> {
+  const fallbackRoadmap = createMachineLearningDummyRoadmap(userInput);
+
   if (!GROQ_API_KEY) {
-    throw new Error('GROQ_API_KEY is not set in environment variables');
+    console.warn('GROQ_API_KEY is not set; returning the built-in roadmap fallback');
+    return fallbackRoadmap;
   }
 
   // Replace placeholders in the system prompt
@@ -281,8 +284,6 @@ export async function generateRoadmap(userInput: UserInput): Promise<Roadmap> {
 - Budget: ${userInput.budget}
 
 Important: Keep ALL resources as YouTube videos only.`;
-
-  const fallbackRoadmap = createMachineLearningDummyRoadmap(userInput);
 
   try {
     const requestBody = JSON.stringify({

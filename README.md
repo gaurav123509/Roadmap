@@ -205,7 +205,17 @@ Generates AI-powered flashcards for a given subject using the Groq API.
 
 ## Environment Variables
 
-- `GROQ_API_KEY`: Your Groq API key (required)
+- `GROQ_API_KEY`: Your Groq API key (required for AI-generated roadmaps)
+- `GROQ_MODEL`: Optional model name; defaults to `openai/gpt-oss-20b`
+
+A local `.env.local` file is not uploaded to GitHub. When deploying, configure both variables in the hosting provider's Environment Variables settings:
+
+- Vercel: Project → Settings → Environment Variables
+- Add `GROQ_API_KEY` with a key from https://console.groq.com
+- Add `GROQ_MODEL=openai/gpt-oss-20b` if a model override is needed
+- Redeploy after adding or changing environment variables
+
+If `GROQ_API_KEY` is missing, the app will return a built-in fallback roadmap instead of crashing.
 
 ## Build for Production
 
